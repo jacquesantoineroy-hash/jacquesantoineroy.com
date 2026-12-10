@@ -17,3 +17,4 @@ p,li,dd,figcaption,h1,h2,h3,h4{text-wrap:pretty}
 .topnav .pf button:focus-visible{outline:3px solid #f28c28;outline-offset:2px}
 @media (max-width:720px){.topnav{flex-wrap:wrap}.topnav .pf{order:3;width:100%;justify-content:center;margin:4px 0 0}}
 .topnav .home{padding:10px 0}
+@media (max-width:440px){.topnav a.l{padding:7px 7px;font-size:12.5px}.topnav li:last-child{display:none}}
