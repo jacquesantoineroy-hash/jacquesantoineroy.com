@@ -1,0 +1,40 @@
+/* Carrousel des recommandations : pause au survol et au focus, flèches du clavier,
+   bouton Pause/Lecture ; sans défilement automatique si prefers-reduced-motion. */
+(()=>{const init=root=>{
+  const slides=[...root.querySelectorAll('.slide')];if(slides.length<2)return;
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const live=root.querySelector('.track'),bar=root.querySelector('.bar i');
+  const ctl=document.createElement('div');ctl.className='ctl';
+  ctl.innerHTML='<button type="button" data-a="prev" aria-label="Recommandation précédente">←</button><button type="button" data-a="next" aria-label="Recommandation suivante">→</button><button type="button" data-a="play"></button><div class="dots"></div><span class="sr" aria-live="polite"></span>';
+  root.appendChild(ctl);
+  const dots=ctl.querySelector('.dots'),play=ctl.querySelector('[data-a=play]'),say=ctl.querySelector('.sr');
+  slides.forEach((s,i)=>{s.setAttribute('role','group');s.setAttribute('aria-roledescription','recommandation');s.setAttribute('aria-label',(i+1)+' sur '+slides.length);
+    const d=document.createElement('button');d.type='button';d.setAttribute('aria-label','Recommandation '+(i+1)+' : '+s.dataset.nom);d.onclick=()=>{go(i,true)};dots.appendChild(d)});
+  let i=0,auto=!reduce,hover=false,t=null,t0=0,dur=0,left=0,raf=0;
+  const words=s=>s.textContent.trim().split(/\s+/).length;
+  const durOf=k=>Math.max(9000,words(slides[k].querySelector('blockquote'))*330);
+  const stop=()=>{clearTimeout(t);cancelAnimationFrame(raf);t=null};
+  const tick=()=>{if(!bar)return;const p=1-(left-(performance.now()-t0))/dur;bar.style.width=Math.min(100,p*100)+'%';raf=requestAnimationFrame(tick)};
+  const run=()=>{stop();if(!auto||hover||document.hidden)return;t0=performance.now();t=setTimeout(()=>go(i+1),left);tick()};
+  const go=(k,user)=>{i=(k+slides.length)%slides.length;
+    slides.forEach((s,j)=>{s.classList.toggle('on',j===i);s.setAttribute('aria-hidden',j!==i)});
+    [...dots.children].forEach((d,j)=>d.setAttribute('aria-current',j===i));
+    if(user)say.textContent='Recommandation '+(i+1)+' sur '+slides.length+' : '+slides[i].dataset.nom;
+    dur=left=durOf(i);if(bar)bar.style.width='0';run()};
+  const setAuto=a=>{auto=a;root.classList.toggle('paused',!a);play.textContent=a?'Pause':'Lecture';
+    play.setAttribute('aria-label',a?'Mettre en pause le défilement':'Lancer le défilement');if(a){left=dur}run()};
+  const hold=()=>{if(t){left-=performance.now()-t0}stop()};
+  play.onclick=()=>setAuto(!auto);
+  ctl.querySelector('[data-a=prev]').onclick=()=>go(i-1,true);
+  ctl.querySelector('[data-a=next]').onclick=()=>go(i+1,true);
+  root.addEventListener('mouseenter',()=>{hover=true;hold()});
+  root.addEventListener('mouseleave',()=>{hover=false;run()});
+  root.addEventListener('focusin',()=>{hover=true;hold()});
+  root.addEventListener('focusout',e=>{if(!root.contains(e.relatedTarget)){hover=false;run()}});
+  root.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(i+1,true)}else if(e.key==='ArrowLeft'){e.preventDefault();go(i-1,true)}});
+  document.addEventListener('visibilitychange',()=>{document.hidden?hold():run()});
+  root.tabIndex=0;
+  setAuto(auto);go(0);
+};
+const go=()=>document.querySelectorAll('[data-recos]').forEach(init);
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()})();

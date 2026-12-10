@@ -1,0 +1,30 @@
+/* Recommandations LinkedIn qui défilent (textes complets, mot pour mot) */
+.recos{position:relative;margin-top:26px;max-width:min(660px,100%);color:#e6edf6}
+@media (min-width:821px){.recos{max-width:min(640px,52vw)}}
+.recos .rk{display:flex;align-items:center;gap:12px;margin:0 0 10px;font:600 12px/1 "Space Grotesk",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#f28c28}
+.recos .rk a{color:#c9d4e3;font:500 12px Inter,sans-serif;letter-spacing:0;text-transform:none}
+.recos .track{display:grid;background:rgba(10,20,36,.82);border:1px solid #2c4a74;border-left:4px solid #f28c28;border-radius:6px;backdrop-filter:blur(3px)}
+.recos .slide{grid-area:1/1;margin:0;padding:22px 24px 18px;visibility:hidden;opacity:0;transition:opacity .5s ease,visibility 0s .5s}
+.recos .slide.on{visibility:visible;opacity:1;transition:opacity .5s ease}
+.recos blockquote{margin:0}
+.recos blockquote p{margin:0 0 10px;font:400 15.5px/1.6 Inter,sans-serif;white-space:pre-wrap}
+.recos blockquote p:first-child::before{content:"« "}
+.recos blockquote p:last-child::after{content:" »"}
+.recos figcaption{display:flex;gap:12px;align-items:flex-start;margin-top:14px;padding-top:12px;border-top:1px solid #22395c}
+.recos .av{flex:0 0 40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#1d4f91;color:#fff;font:600 14px "Space Grotesk",sans-serif}
+.recos .rauteur b{display:block;font:600 15px/1.3 "Space Grotesk",sans-serif;color:#fff}
+.recos .rauteur span{display:block;font-size:12.5px;line-height:1.45;color:#aebcd0}
+.recos .rauteur .rel{color:#c9d4e3;margin-top:2px}
+.recos .ctl{display:flex;align-items:center;gap:8px;margin-top:10px}
+.recos .ctl button{font:500 13px Inter,sans-serif;cursor:pointer;color:#fff;background:rgba(10,20,36,.82);border:1px solid #2c4a74;border-radius:999px;min-width:40px;height:36px;padding:0 12px}
+.recos .ctl button:hover{border-color:#f28c28}
+.recos .ctl button:focus-visible,.recos:focus-visible{outline:3px solid #f28c28;outline-offset:3px}
+.recos .dots{display:flex;gap:6px;margin-left:6px}
+.recos .dots button{min-width:0;width:12px;height:12px;padding:0;border-radius:50%;background:#2c4a74;border:0}
+.recos .dots button[aria-current="true"]{background:#f28c28}
+.recos .bar{height:2px;background:#22395c;margin-top:8px;border-radius:2px;overflow:hidden}
+.recos .bar i{display:block;height:100%;width:0;background:#f28c28}
+.recos.paused .bar i{opacity:.4}
+.sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media (prefers-reduced-motion:reduce){.recos .slide,.recos .slide.on{transition:none}}
+@media (max-width:560px){.recos .slide{padding:18px 16px 14px}.recos blockquote p{font-size:15px}}

@@ -1,0 +1,18 @@
+/* Barre de navigation commune : accueil, portfolio, CV */
+.topnav{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px clamp(16px,4vw,48px);background:#0a1424;color:#c9d4e3;font:500 14px/1.2 Inter,system-ui,sans-serif;border-bottom:1px solid #1d2c44}
+.topnav .home{color:#fff;text-decoration:none;font:600 15px/1 "Space Grotesk",Inter,sans-serif;white-space:nowrap}
+.topnav .home small{margin-left:8px;font:500 11px/1 Inter,sans-serif;color:#9fb0c6;letter-spacing:.04em}
+.topnav ul{display:flex;gap:4px;margin:0;padding:0;list-style:none}
+.topnav a.l{display:block;white-space:nowrap;padding:8px 12px;border-radius:999px;color:#c9d4e3;text-decoration:none}
+.topnav a.l:hover{background:#14243b;color:#fff}
+.topnav a.l[aria-current="page"]{background:#f28c28;color:#0f1b2d;font-weight:600}
+.topnav a:focus-visible{outline:3px solid #f28c28;outline-offset:2px}
+@media (max-width:560px){.topnav .home small{display:none}.topnav a.l{padding:7px 9px;font-size:13px}.topnav .home{font-size:14px}}
+@media (max-width:440px){.topnav .home{display:none}.topnav{justify-content:center}}
+p,li,dd,figcaption,h1,h2,h3,h4{text-wrap:pretty}
+.topnav .pf{display:flex;align-items:center;gap:2px;margin-left:auto;margin-right:8px;padding:3px;border:1px solid #1d2c44;border-radius:999px;font-size:12.5px}
+.topnav .pf span{padding:0 8px 0 10px;color:#9fb0c6}
+.topnav .pf button{font:inherit;cursor:pointer;border:0;border-radius:999px;padding:5px 11px;background:transparent;color:#c9d4e3}
+.topnav .pf button[aria-pressed="true"]{background:#1d4f91;color:#fff;font-weight:600}
+.topnav .pf button:focus-visible{outline:3px solid #f28c28;outline-offset:2px}
+@media (max-width:720px){.topnav{flex-wrap:wrap}.topnav .pf{order:3;width:100%;justify-content:center;margin:4px 0 0}}
